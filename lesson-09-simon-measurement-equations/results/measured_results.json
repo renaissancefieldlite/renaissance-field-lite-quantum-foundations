@@ -1,0 +1,42 @@
+{
+  "lesson": 9,
+  "measured": {
+    "counts": {
+      "000": 1051,
+      "010": 1056,
+      "101": 1020,
+      "111": 969
+    },
+    "shots": 4096,
+    "invalid": 0
+  },
+  "chart": {
+    "type": "bars",
+    "title": "Only vectors orthogonal to secret 101 appear",
+    "labels": [
+      "000",
+      "010",
+      "101",
+      "111"
+    ],
+    "values": [
+      1051,
+      1056,
+      1020,
+      969
+    ],
+    "colors": [
+      "#35D0BA",
+      "#5B8DEF",
+      "#9A7BFF",
+      "#E6B84C"
+    ],
+    "xlabel": "Measured equation y",
+    "ylabel": "Counts out of 4,096",
+    "ylim": [
+      0,
+      1160
+    ],
+    "label_pad": 22
+  }
+}

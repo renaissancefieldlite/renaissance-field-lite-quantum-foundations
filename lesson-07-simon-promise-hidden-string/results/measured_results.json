@@ -1,0 +1,63 @@
+{
+  "lesson": 7,
+  "measured": {
+    "secret": "101",
+    "pairs": [
+      [
+        "000",
+        "101",
+        "000"
+      ],
+      [
+        "001",
+        "100",
+        "011"
+      ],
+      [
+        "010",
+        "111",
+        "101"
+      ],
+      [
+        "011",
+        "110",
+        "110"
+      ]
+    ],
+    "multiplicity": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "chart": {
+    "type": "bars",
+    "title": "Every output has exactly two preimages",
+    "labels": [
+      "000",
+      "011",
+      "101",
+      "110"
+    ],
+    "values": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "colors": [
+      "#35D0BA",
+      "#5B8DEF",
+      "#9A7BFF",
+      "#E6B84C"
+    ],
+    "xlabel": "Distinct output f(x)",
+    "ylabel": "Number of inputs",
+    "ylim": [
+      0,
+      2.5
+    ],
+    "label_pad": 0.06
+  }
+}

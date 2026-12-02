@@ -1,0 +1,13 @@
+Lesson 07 — Simon promise and hidden string
+Public secret s: 101
+Promise: f(x) = f(x xor s)
+
+x   | x xor s | f(x) | f(x xor s) | check
+000 | 101     | 000  | 000        | PASS
+001 | 100     | 011  | 011        | PASS
+010 | 111     | 101  | 101        | PASS
+011 | 110     | 110  | 110        | PASS
+
+Distinct outputs: 4
+Preimages per output: [2, 2, 2, 2]
+PROMISE STATUS: PASS

@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.331
+Welcome to Lesson 11 of Renaissance Field Lite's Introduction to
+
+00:00:04.331 --> 00:00:08.663
+Quantum Computing. Compile the Simon circuit for pytket's local Aer
+
+00:00:08.663 --> 00:00:10.632
+backend and test semantic preservation.
+
+00:00:10.632 --> 00:00:14.176
+Gate representation changes to TK1, CX, and measurement while
+
+00:00:14.176 --> 00:00:16.932
+counts, equations, and recovered secret remain valid.
+
+00:00:17.312 --> 00:00:20.317
+Recovered the secret from the original circuit's equations.
+
+00:00:20.317 --> 00:00:23.989
+Transform the circuit for a backend and rerun the same acceptance
+
+00:00:23.989 --> 00:00:28.329
+test. The series changes one layer at a time so the evidence remains
+
+00:00:28.329 --> 00:00:29.331
+easy to inspect.
+
+00:00:29.711 --> 00:00:31.944
+Our objective has three parts.
+
+00:00:31.944 --> 00:00:35.070
+Record original operations, gate count, and depth.
+
+00:00:35.070 --> 00:00:39.089
+Target the local Aer backend at optimization level two.
+
+00:00:39.089 --> 00:00:42.215
+Recheck backend validity, equations, counts, and recovery.
+
+00:00:42.595 --> 00:00:46.390
+The core relation is compile(circuit, backend) -> equivalent
+
+00:00:46.390 --> 00:00:50.659
+circuit. A valid transformation may change gate syntax without
+
+00:00:50.659 --> 00:00:52.082
+changing observable semantics.
+
+00:00:52.462 --> 00:00:56.207
+Compilation maps an algorithmic circuit into operations accepted by
+
+00:00:56.207 --> 00:01:00.369
+a target backend. The human-readable Hadamard gates become general
+
+00:01:00.369 --> 00:01:03.698
+TK1 rotations, while controlled-X and measurement remain.
+
+00:01:03.698 --> 00:01:07.444
+Semantic validation must look beyond the printed gate names.
+
+00:01:07.824 --> 00:01:11.775
+The lesson builds the original Simon circuit, creates a pytket Aer
+
+00:01:11.775 --> 00:01:15.367
+backend, and requests a compiled circuit at optimization level two.
+
+00:01:15.367 --> 00:01:19.318
+It then executes the compiled representation with the same shots and
+
+00:01:19.318 --> 00:01:19.678
+seed.
+
+00:01:20.058 --> 00:01:24.303
+After execution, the same helpers recover the secret and search for
+
+00:01:24.303 --> 00:01:27.391
+invalid equations. The output prints original and compiled
+
+00:01:27.391 --> 00:01:31.251
+structures, validates the compiled circuit for Aer, and exposes the
+
+00:01:31.251 --> 00:01:32.409
+complete count dictionary.
+
+00:01:32.789 --> 00:01:37.642
+One helper extracts the unique operation types from any pytket
+
+00:01:37.642 --> 00:01:42.010
+circuit. Another filters measured outcomes whose binary dot product
+
+00:01:42.010 --> 00:01:44.922
+with the known secret is nonzero.
+
+00:01:44.922 --> 00:01:48.319
+These checks remain independent of compiler syntax.
+
+00:01:48.699 --> 00:01:52.474
+Before execution, I expect the printed operation set to change
+
+00:01:52.474 --> 00:01:54.740
+because compilation targets a backend representation.
+
+00:01:54.740 --> 00:01:59.270
+I also expect the circuit to be backend valid and the observable
+
+00:01:59.270 --> 00:02:02.668
+acceptance tests to remain unchanged: no invalid equations and
+
+00:02:02.668 --> 00:02:04.555
+recovered secret one-zero-one.
+
+00:02:04.935 --> 00:02:07.672
+Now we execute the locked lesson source locally.
+
+00:02:07.672 --> 00:02:11.092
+The captured terminal output is preserved as evidence and becomes
+
+00:02:11.092 --> 00:02:14.512
+the measured input to every chart and public explanation that
+
+00:02:14.512 --> 00:02:14.854
+follows.
+
+00:02:15.234 --> 00:02:18.850
+The original operation set contains controlled X, Hadamard, and
+
+00:02:18.850 --> 00:02:22.465
+measurement. The compiled set contains controlled X, TK1, and
+
+00:02:22.465 --> 00:02:26.483
+measurement. Gate count and depth remain fifteen and seven, the
+
+00:02:26.483 --> 00:02:30.098
+backend reports valid, invalid equations remain empty, and the
+
+00:02:30.098 --> 00:02:32.509
+secret is still one-zero-one.
+
+00:02:32.889 --> 00:02:36.719
+The structural chart shows that this small example retains the same
+
+00:02:36.719 --> 00:02:40.201
+gate count and depth after compilation, even though its operation
+
+00:02:40.201 --> 00:02:44.032
+labels change. Those equal metrics are an observed detail, not the
+
+00:02:44.032 --> 00:02:45.425
+definition of semantic equivalence.
+
+00:02:45.805 --> 00:02:50.092
+A compiler is allowed to change structure, depth, and gate count.
+
+00:02:50.092 --> 00:02:53.210
+Backend validity checks whether the representation is executable.
+
+00:02:53.210 --> 00:02:57.107
+Semantic tests check whether it still does the intended work.
+
+00:02:57.107 --> 00:02:58.666
+Both layers are necessary.
+
+00:02:59.046 --> 00:03:04.015
+In this small run, gate count and depth happen to match before and
+
+00:03:04.015 --> 00:03:06.691
+after compilation. That is not guaranteed generally.
+
+00:03:06.691 --> 00:03:10.896
+The durable invariant is the measured equation set and the recovered
+
+00:03:10.896 --> 00:03:12.425
+secret, not structural equality.
+
+00:03:12.805 --> 00:03:16.553
+The compilation gate passes. The backend accepts the transformed
+
+00:03:16.553 --> 00:03:19.885
+circuit, the measured rows remain valid, recovery returns
+
+00:03:19.885 --> 00:03:23.633
+one-zero-one, and the explicit status is pass.
+
+00:03:24.013 --> 00:03:27.202
+The compiler workflow is target, transform, and revalidate.
+
+00:03:27.202 --> 00:03:31.188
+Lesson Twelve extends that same rule across SDK boundaries by
+
+00:03:31.188 --> 00:03:34.776
+converting the circuit into Qiskit and back to pytket.
+
+00:03:35.156 --> 00:03:38.678
+The final lesson changes representation at the SDK boundary.
+
+00:03:38.678 --> 00:03:42.983
+We convert pytket to Qiskit, convert back, and compare the full
+
+00:03:42.983 --> 00:03:46.114
+seeded behavior instead of stopping at successful serialization.
+
+00:03:46.494 --> 00:03:49.569
+That completes Lesson 11. Compilation changed the gate
+
+00:03:49.569 --> 00:03:52.260
+representation while preserving every measured acceptance check.
+
+00:03:52.260 --> 00:03:54.567
+The runnable package is linked below.
+
+00:03:54.567 --> 00:03:58.796
+Follow Renaissance Field Lite and Codex Sixty-Seven for the complete
+
+00:03:58.796 --> 00:04:00.718
+twelve-lesson Quantum Foundations series.

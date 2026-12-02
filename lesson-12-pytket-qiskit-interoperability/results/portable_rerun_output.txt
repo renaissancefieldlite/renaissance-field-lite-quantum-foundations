@@ -1,0 +1,9 @@
+Lesson 12 — pytket and Qiskit interoperability
+pytket original: qubits=6, bits=3, gates=15, depth=7
+Qiskit form: qubits=6, bits=3, depth=7
+pytket round trip: qubits=6, bits=3, gates=15, depth=7
+Original counts: {'000': 1051, '010': 1056, '101': 1020, '111': 969}
+Round-trip counts: {'000': 1051, '010': 1056, '101': 1020, '111': 969}
+Original recovery: 101
+Round-trip recovery: 101
+INTEROPERABILITY STATUS: PASS

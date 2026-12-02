@@ -1,0 +1,35 @@
+=== Qiskit Hadamard implementation ===
+Qiskit Hadamard quantum coin
+        ┌───┐ ░ ┌─┐
+     q: ┤ H ├─░─┤M├
+        └───┘ ░ └╥┘
+meas: 1/═════════╩═
+                 0 
+Shots: 1000
+Counts: 0 -> 507, 1 -> 493
+Percentages: 0 -> 50.7%, 1 -> 49.3%
+
+=== CUDA-Q Hadamard implementation ===
+CUDA-Q Hadamard quantum coin
+Shots: 1000
+Counts: 0 -> 510, 1 -> 490
+Percentages: 0 -> 51.0%, 1 -> 49.0%
+
+=== Qiskit Bell implementation ===
+Qiskit Bell-pair demonstration
+        ┌───┐      ░ ┌─┐   
+   q_0: ┤ H ├──■───░─┤M├───
+        └───┘┌─┴─┐ ░ └╥┘┌─┐
+   q_1: ─────┤ X ├─░──╫─┤M├
+             └───┘ ░  ║ └╥┘
+meas: 2/══════════════╩══╩═
+                      0  1 
+Shots: 1000
+Counts: 00 -> 507, 01 -> 0, 10 -> 0, 11 -> 493
+Correlated outcomes (00 or 11): 100.0%
+
+=== CUDA-Q Bell implementation ===
+CUDA-Q Bell-pair demonstration
+Shots: 1000
+Counts: 00 -> 493, 01 -> 0, 10 -> 0, 11 -> 507
+Correlated outcomes (00 or 11): 100.0%

@@ -1,0 +1,8 @@
+Lesson 11 — pytket backend compilation
+Original: gates=15, depth=7, operations=['CX', 'H', 'Measure']
+Compiled: gates=15, depth=7, operations=['CX', 'Measure', 'TK1']
+Compiled circuit valid for AerBackend: True
+Counts: {'000': 1051, '010': 1056, '101': 1020, '111': 969}
+Invalid equations: {}
+Recovered secret: 101
+COMPILATION STATUS: PASS

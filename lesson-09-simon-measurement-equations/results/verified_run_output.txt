@@ -1,0 +1,14 @@
+Lesson 09 — Simon measurement equations
+Secret used for validation: 101
+Circuit: 6 qubits, 3 classical bits, 15 gates, depth 7
+Backend-compiled circuit valid: True
+
+y   | shots | y dot s mod 2
+000 |  1051 | 0
+010 |  1056 | 0
+101 |  1020 | 0
+111 |   969 | 0
+
+Total shots: 4096/4096
+Invalid outcomes: {}
+ORTHOGONALITY STATUS: PASS

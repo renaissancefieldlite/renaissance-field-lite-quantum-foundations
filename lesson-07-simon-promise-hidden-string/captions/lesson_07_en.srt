@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:03,953
+Welcome to Lesson 7 of Renaissance Field Lite's Introduction to
+
+2
+00:00:03,953 --> 00:00:07,186
+Quantum Computing. Introduce Simon's algorithm through a public
+
+3
+00:00:07,186 --> 00:00:10,780
+three-bit promise problem. We verify all eight inputs, four
+
+4
+00:00:10,780 --> 00:00:14,373
+collision pairs, and the hidden string 101 before constructing any
+
+5
+00:00:14,373 --> 00:00:15,092
+quantum oracle.
+
+6
+00:00:15,472 --> 00:00:18,555
+Validated the same circuit ideas across two SDKs.
+
+7
+00:00:18,555 --> 00:00:22,024
+Apply that validation discipline to a complete algorithmic promise.
+
+8
+00:00:22,024 --> 00:00:27,034
+The series changes one layer at a time so the evidence remains easy
+
+9
+00:00:27,034 --> 00:00:27,805
+to inspect.
+
+10
+00:00:28,185 --> 00:00:30,074
+Our objective has three parts.
+
+11
+00:00:30,074 --> 00:00:32,718
+State the public hidden string s = 101.
+
+12
+00:00:32,718 --> 00:00:39,139
+Match every x with x xor s. Confirm f(x) equals f(x xor s) for all
+
+13
+00:00:39,139 --> 00:00:39,516
+inputs.
+
+14
+00:00:39,896 --> 00:00:44,191
+The core relation is f(x) = f(x XOR s).
+
+15
+00:00:44,191 --> 00:00:48,916
+For a nonzero secret s, every output must have exactly two
+
+16
+00:00:48,916 --> 00:00:49,345
+preimages.
+
+17
+00:00:49,725 --> 00:00:53,247
+With three input bits, the public domain contains eight strings.
+
+18
+00:00:53,247 --> 00:00:57,825
+XOR with the secret one-zero-one maps each input to a partner.
+
+19
+00:00:57,825 --> 00:01:01,699
+Simon's promise requires every partner pair to share one output,
+
+20
+00:01:01,699 --> 00:01:04,516
+producing four distinct outputs with two preimages each.
+
+21
+00:01:04,896 --> 00:01:09,929
+The shared source fixes the secret at one-zero-one and defines a
+
+22
+00:01:09,929 --> 00:01:12,640
+public linear oracle with three binary rows.
+
+23
+00:01:12,640 --> 00:01:16,512
+XOR constructs each partner, while the oracle function evaluates the
+
+24
+00:01:16,512 --> 00:01:18,835
+output bits over arithmetic modulo two.
+
+25
+00:01:19,215 --> 00:01:23,109
+The collision-pair function walks all eight values, skips inputs
+
+26
+00:01:23,109 --> 00:01:27,781
+already assigned to a pair, and joins each remaining input with x
+
+27
+00:01:27,781 --> 00:01:31,675
+XOR s. The validator then checks equal outputs, four distinct
+
+28
+00:01:31,675 --> 00:01:33,232
+results, and multiplicity two.
+
+29
+00:01:33,612 --> 00:01:38,099
+The lesson program calls the validator, prints the public secret and
+
+30
+00:01:38,099 --> 00:01:41,363
+promise, then evaluates all four canonical collision pairs.
+
+31
+00:01:41,363 --> 00:01:44,626
+The final summary reports distinct outputs, preimage multiplicities,
+
+32
+00:01:44,626 --> 00:01:46,666
+and the overall promise status.
+
+33
+00:01:47,046 --> 00:01:50,690
+Before execution, we can predict the four partner pairs directly
+
+34
+00:01:50,690 --> 00:01:55,063
+from XOR with one-zero-one. Each pair should produce equal outputs.
+
+35
+00:01:55,063 --> 00:01:58,707
+The full table should contain exactly four output values, each
+
+36
+00:01:58,707 --> 00:02:01,622
+appearing twice, and the promise status should pass.
+
+37
+00:02:02,002 --> 00:02:04,726
+Now we execute the locked lesson source locally.
+
+38
+00:02:04,726 --> 00:02:08,130
+The captured terminal output is preserved as evidence and becomes
+
+39
+00:02:08,130 --> 00:02:11,535
+the measured input to every chart and public explanation that
+
+40
+00:02:11,535 --> 00:02:11,875
+follows.
+
+41
+00:02:12,255 --> 00:02:14,328
+The exhaustive run matches every prediction.
+
+42
+00:02:14,328 --> 00:02:16,055
+All four canonical pairs pass.
+
+43
+00:02:16,055 --> 00:02:19,855
+There are four distinct outputs, and the multiplicity list is two,
+
+44
+00:02:19,855 --> 00:02:23,655
+two, two, two. Because every possible three-bit input is included,
+
+45
+00:02:23,655 --> 00:02:27,109
+this is a complete promise check for the public example.
+
+46
+00:02:27,489 --> 00:02:30,791
+The measured chart shows one bar per distinct output.
+
+47
+00:02:30,791 --> 00:02:34,825
+Every bar reaches two, making the two-to-one structure visible.
+
+48
+00:02:34,825 --> 00:02:38,127
+This balanced multiplicity is the classical contract the later
+
+49
+00:02:38,127 --> 00:02:39,594
+reversible circuit must preserve.
+
+50
+00:02:39,974 --> 00:02:43,194
+Using a public known secret gives us a control.
+
+51
+00:02:43,194 --> 00:02:47,130
+We can calculate every expected pair and test later quantum outputs
+
+52
+00:02:47,130 --> 00:02:51,066
+against it. The promise supplies the structure used by Simon's
+
+53
+00:02:51,066 --> 00:02:54,286
+algorithm, but the current implementation is still classical and
+
+54
+00:02:54,286 --> 00:02:56,790
+must be translated into a reversible circuit.
+
+55
+00:02:57,170 --> 00:03:00,824
+This lesson proves the public function obeys the stated promise.
+
+56
+00:03:00,824 --> 00:03:05,209
+It does not claim quantum advantage or a hidden secret unknown to
+
+57
+00:03:05,209 --> 00:03:08,497
+the experimenter. Its purpose is stronger engineering: freeze the
+
+58
+00:03:08,497 --> 00:03:11,054
+correct mapping before building a quantum implementation.
+
+59
+00:03:11,434 --> 00:03:13,372
+The promise verification is complete.
+
+60
+00:03:13,372 --> 00:03:18,023
+Every input belongs to one pair, every pair shares an output, and
+
+61
+00:03:18,023 --> 00:03:20,349
+every output has exactly two preimages.
+
+62
+00:03:20,349 --> 00:03:24,224
+The source, truth table, and measured terminal record all agree.
+
+63
+00:03:24,604 --> 00:03:28,241
+The workflow compounds the series: define the relation, verify the
+
+64
+00:03:28,241 --> 00:03:32,241
+complete small instance, then carry the same acceptance test into a
+
+65
+00:03:32,241 --> 00:03:35,514
+new implementation. Lesson Eight builds the reversible oracle and
+
+66
+00:03:35,514 --> 00:03:37,696
+tests all eight basis inputs again.
+
+67
+00:03:38,076 --> 00:03:42,495
+Next we translate the verified map into a six-qubit pytket circuit.
+
+68
+00:03:42,495 --> 00:03:46,914
+Three qubits hold the input, three hold the output, and controlled-X
+
+69
+00:03:46,914 --> 00:03:49,860
+gates implement the linear oracle while preserving reversibility.
+
+70
+00:03:50,240 --> 00:03:54,691
+That completes Lesson 7. The Simon promise is now a measured
+
+71
+00:03:54,691 --> 00:03:58,737
+contract, not an assumption. The runnable code is linked below.
+
+72
+00:03:58,737 --> 00:04:03,187
+Follow Renaissance Field Lite and Codex Sixty-Seven for the complete
+
+73
+00:04:03,187 --> 00:04:05,210
+twelve-lesson Quantum Foundations series.

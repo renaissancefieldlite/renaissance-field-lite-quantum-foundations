@@ -1,0 +1,220 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.531
+Welcome to Lesson 9 of Renaissance Field Lite's Introduction to
+
+00:00:04.531 --> 00:00:09.062
+Quantum Computing. Run the complete six-qubit Simon circuit and test
+
+00:00:09.062 --> 00:00:10.709
+the measured orthogonality equations.
+
+00:00:10.709 --> 00:00:16.476
+All 4,096 seeded shots land on vectors y satisfying y dot 101 = 0
+
+00:00:16.476 --> 00:00:17.300
+modulo 2.
+
+00:00:17.680 --> 00:00:20.708
+Verified the oracle on every fixed basis input.
+
+00:00:20.708 --> 00:00:24.493
+Use that oracle in superposition and measure constraints on the
+
+00:00:24.493 --> 00:00:29.035
+secret. The series changes one layer at a time so the evidence
+
+00:00:29.035 --> 00:00:30.549
+remains easy to inspect.
+
+00:00:30.929 --> 00:00:33.304
+Our objective has three parts.
+
+00:00:33.304 --> 00:00:36.153
+Apply Hadamard, oracle, Hadamard, and measurement.
+
+00:00:36.153 --> 00:00:39.478
+Run 4,096 seeded local simulator shots.
+
+00:00:39.478 --> 00:00:43.752
+Test y dot s equals zero for every outcome.
+
+00:00:44.132 --> 00:00:49.128
+The core relation is y · s = 0 (mod 2).
+
+00:00:49.128 --> 00:00:56.345
+For s = 101, the valid measured vectors are 000, 010, 101, and 111.
+
+00:00:56.725 --> 00:00:59.082
+The complete circuit uses two registers.
+
+00:00:59.082 --> 00:01:02.617
+The first Hadamard layer creates all inputs in superposition.
+
+00:01:02.617 --> 00:01:06.546
+The reversible oracle writes the public function into the output
+
+00:01:06.546 --> 00:01:10.474
+register. The second Hadamard layer transforms the hidden shift into
+
+00:01:10.474 --> 00:01:13.224
+orthogonality constraints on the measured input bits.
+
+00:01:13.604 --> 00:01:17.422
+The shared builder allocates six qubits and three classical bits.
+
+00:01:17.422 --> 00:01:21.621
+It applies Hadamard to each input qubit, calls the already verified
+
+00:01:21.621 --> 00:01:25.439
+oracle, applies a second Hadamard layer, and measures the three
+
+00:01:25.439 --> 00:01:26.203
+input qubits.
+
+00:01:26.583 --> 00:01:29.818
+The execution helper compiles the circuit, runs four thousand
+
+00:01:29.818 --> 00:01:33.773
+ninety-six shots with seed sixty-seven, and returns sorted counts.
+
+00:01:33.773 --> 00:01:37.368
+The invalid-equation function keeps only outcomes whose dot product
+
+00:01:37.368 --> 00:01:39.165
+with the secret is one.
+
+00:01:39.545 --> 00:01:43.201
+The lesson records six qubits, three classical bits, fifteen gates,
+
+00:01:43.201 --> 00:01:47.589
+and depth seven. It then prints every measured y value beside its
+
+00:01:47.589 --> 00:01:50.879
+count and dot product with the known control secret.
+
+00:01:51.259 --> 00:01:54.787
+Before execution, the orthogonality rule gives four valid vectors.
+
+00:01:54.787 --> 00:01:59.884
+We expect only zero-zero-zero, zero-one-zero, one-zero-one, and
+
+00:01:59.884 --> 00:02:04.980
+one-one-one. Every printed dot product should be zero, and the count
+
+00:02:04.980 --> 00:02:07.332
+total must equal the requested shots.
+
+00:02:07.712 --> 00:02:10.387
+Now we execute the locked lesson source locally.
+
+00:02:10.387 --> 00:02:13.731
+The captured terminal output is preserved as evidence and becomes
+
+00:02:13.731 --> 00:02:17.074
+the measured input to every chart and public explanation that
+
+00:02:17.074 --> 00:02:17.408
+follows.
+
+00:02:17.788 --> 00:02:20.735
+The run produces exactly the four predicted vectors.
+
+00:02:20.735 --> 00:02:25.156
+Their counts are one thousand fifty-one, one thousand fifty-six, one
+
+00:02:25.156 --> 00:02:27.735
+thousand twenty, and nine hundred sixty-nine.
+
+00:02:27.735 --> 00:02:31.787
+The total is four thousand ninety-six, and the invalid-outcome
+
+00:02:31.787 --> 00:02:32.892
+dictionary is empty.
+
+00:02:33.272 --> 00:02:37.187
+The chart shows sampling variation among the four valid vectors, but
+
+00:02:37.187 --> 00:02:40.034
+no probability mass appears outside the orthogonal set.
+
+00:02:40.034 --> 00:02:43.948
+The invariant is membership in the valid subspace, not equal counts
+
+00:02:43.948 --> 00:02:45.016
+for each outcome.
+
+00:02:45.396 --> 00:02:48.555
+Simon measurement does not print the secret directly.
+
+00:02:48.555 --> 00:02:52.108
+It supplies binary equations that the secret must satisfy.
+
+00:02:52.108 --> 00:02:55.661
+The quantum stage generates constraints, and the next classical
+
+00:02:55.661 --> 00:02:59.215
+stage combines independent rows to recover the one-dimensional
+
+00:02:59.215 --> 00:02:59.610
+nullspace.
+
+00:02:59.990 --> 00:03:03.972
+This proves the seeded local simulator produced only valid equations
+
+00:03:03.972 --> 00:03:07.954
+for the public control. Real hardware could introduce noise and
+
+00:03:07.954 --> 00:03:11.537
+invalid rows, while finite sampling might omit useful independent
+
+00:03:11.537 --> 00:03:13.926
+equations. Those conditions require separate treatment.
+
+00:03:14.306 --> 00:03:16.192
+The measurement-equation gate passes.
+
+00:03:16.192 --> 00:03:20.340
+The compiled circuit is backend valid, the shot total is complete,
+
+00:03:20.340 --> 00:03:24.865
+every observed vector is orthogonal to one-zero-one, and the status
+
+00:03:24.865 --> 00:03:26.750
+is explicitly reported as pass.
+
+00:03:27.130 --> 00:03:32.155
+The quantum stage is now visible as a three-step pipeline: prepare
+
+00:03:32.155 --> 00:03:35.505
+the superposition, query the reversible oracle, and measure
+
+00:03:35.505 --> 00:03:38.855
+orthogonal constraints. Lesson Ten performs the classical linear
+
+00:03:38.855 --> 00:03:42.623
+algebra that turns those constraints into the hidden string.
+
+00:03:43.003 --> 00:03:45.932
+Next we move across the quantum-classical boundary.
+
+00:03:45.932 --> 00:03:49.958
+The measured rows become a binary matrix, row reduction finds two
+
+00:03:49.958 --> 00:03:53.619
+pivots, and the nonzero nullspace vector recovers the hidden string.
+
+00:03:53.999 --> 00:03:58.130
+That completes Lesson 9. The quantum circuit supplied 4,096 valid
+
+00:03:58.130 --> 00:04:00.008
+constraints with zero invalid outcomes.
+
+00:04:00.008 --> 00:04:02.638
+Code and measured output are linked below.
+
+00:04:02.638 --> 00:04:06.769
+Follow Renaissance Field Lite and Codex Sixty-Seven for the complete
+
+00:04:06.769 --> 00:04:08.647
+twelve-lesson Quantum Foundations series.

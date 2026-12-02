@@ -1,0 +1,14 @@
+Lesson 10 — Recover the hidden string over GF(2)
+Measured nonzero equations:
+  010
+  101
+  111
+RREF rows:
+  101
+  010
+Pivot columns: [0, 1]
+Rank: 2
+Nullspace basis: ['101']
+Recovered secret: 101
+Expected secret:  101
+RECOVERY STATUS: PASS

@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.318
+Welcome to Lesson 10 of Renaissance Field Lite's Introduction to
+
+00:00:04.318 --> 00:00:07.852
+Quantum Computing. Turn Simon measurement outcomes into a binary
+
+00:00:07.852 --> 00:00:12.563
+linear system. We row-reduce the equations over GF(2), compute a
+
+00:00:12.563 --> 00:00:16.096
+one-dimensional nullspace, and recover the public secret 101.
+
+00:00:16.476 --> 00:00:18.847
+Produced binary rows orthogonal to the secret.
+
+00:00:18.847 --> 00:00:22.234
+Solve those rows as a linear system over GF(2).
+
+00:00:22.234 --> 00:00:26.638
+The series changes one layer at a time so the evidence remains easy
+
+00:00:26.638 --> 00:00:27.316
+to inspect.
+
+00:00:27.696 --> 00:00:29.683
+Our objective has three parts.
+
+00:00:29.683 --> 00:00:32.863
+Remove the zero row and collect independent equations.
+
+00:00:32.863 --> 00:00:35.645
+Use XOR row operations to find pivots.
+
+00:00:35.645 --> 00:00:38.825
+Read the nonzero nullspace vector as the secret.
+
+00:00:39.205 --> 00:00:42.867
+The core relation is Y s = 0 over GF(2).
+
+00:00:42.867 --> 00:00:46.895
+Addition and subtraction are both XOR; the solution is the nullspace
+
+00:00:46.895 --> 00:00:47.628
+of Y.
+
+00:00:48.008 --> 00:00:52.094
+The zero outcome supplies no new constraint, so the nonzero measured
+
+00:00:52.094 --> 00:00:56.553
+rows form the working matrix. Over GF two, row addition is XOR.
+
+00:00:56.553 --> 00:01:00.640
+Two pivot columns leave one free direction, which should be the
+
+00:01:00.640 --> 00:01:01.383
+hidden string.
+
+00:01:01.763 --> 00:01:04.695
+The equation-row helper extracts nonzero bit strings.
+
+00:01:04.695 --> 00:01:09.094
+The row-reduction routine finds a source row for each column, swaps
+
+00:01:09.094 --> 00:01:13.492
+it into pivot position, and XORs that row into every other row
+
+00:01:13.492 --> 00:01:14.592
+containing the pivot.
+
+00:01:14.972 --> 00:01:18.880
+The nullspace function starts from the reduced rows and pivot
+
+00:01:18.880 --> 00:01:22.398
+columns. Each free column creates one candidate vector, back
+
+00:01:22.398 --> 00:01:25.916
+substitution fills the pivot coordinates, and the recovery function
+
+00:01:25.916 --> 00:01:28.261
+requires exactly one nonzero basis vector.
+
+00:01:28.641 --> 00:01:32.467
+The lesson runs the same measured circuit, derives equation rows,
+
+00:01:32.467 --> 00:01:35.911
+calculates reduced form and nullspace, and prints every intermediate
+
+00:01:35.911 --> 00:01:39.737
+result. The final recovered vector is compared with the public
+
+00:01:39.737 --> 00:01:40.502
+expected secret.
+
+00:01:40.882 --> 00:01:45.238
+Before execution, one row should be dependent on the other two,
+
+00:01:45.238 --> 00:01:49.594
+giving rank two. With three variables, that leaves a one-dimensional
+
+00:01:49.594 --> 00:01:53.158
+nullspace. The unique nonzero direction should match the public
+
+00:01:53.158 --> 00:01:54.742
+secret one-zero-one.
+
+00:01:55.122 --> 00:01:57.906
+Now we execute the locked lesson source locally.
+
+00:01:57.906 --> 00:02:01.387
+The captured terminal output is preserved as evidence and becomes
+
+00:02:01.387 --> 00:02:04.868
+the measured input to every chart and public explanation that
+
+00:02:04.868 --> 00:02:05.216
+follows.
+
+00:02:05.596 --> 00:02:09.997
+The measured equations reduce to one-zero-one and zero-one-zero,
+
+00:02:09.997 --> 00:02:12.197
+with pivot columns zero and one.
+
+00:02:12.197 --> 00:02:16.965
+The rank is two, the nullspace basis contains only one-zero-one, and
+
+00:02:16.965 --> 00:02:19.899
+the recovered secret matches the expected control exactly.
+
+00:02:20.279 --> 00:02:23.735
+The matrix view shows the three measured nonzero equations as binary
+
+00:02:23.735 --> 00:02:28.133
+cells. The third row is the XOR combination of the first two, so it
+
+00:02:28.133 --> 00:02:31.275
+adds confirmation but does not increase the rank beyond two.
+
+00:02:31.655 --> 00:02:34.125
+This is the quantum-classical handoff.
+
+00:02:34.125 --> 00:02:37.007
+The quantum circuit supplies structured constraints; classical
+
+00:02:37.007 --> 00:02:41.123
+linear algebra solves them. Calling Simon's algorithm purely quantum
+
+00:02:41.123 --> 00:02:44.828
+would hide the essential post-processing step that converts
+
+00:02:44.828 --> 00:02:46.474
+measurements into an answer.
+
+00:02:46.854 --> 00:02:50.305
+Recovery succeeds because the measured set contains two independent
+
+00:02:50.305 --> 00:02:54.522
+valid equations. A finite run could miss an independent row, and
+
+00:02:54.522 --> 00:02:56.822
+noisy hardware could add invalid equations.
+
+00:02:56.822 --> 00:03:00.272
+Robust execution must check rank and equation validity before
+
+00:03:00.272 --> 00:03:01.422
+accepting a secret.
+
+00:03:01.802 --> 00:03:05.916
+Every recovery check passes. The matrix rank is two, the nullspace
+
+00:03:05.916 --> 00:03:10.404
+is one dimensional, the recovered vector is one-zero-one, and the
+
+00:03:10.404 --> 00:03:13.022
+program explicitly reports a passing recovery status.
+
+00:03:13.402 --> 00:03:16.605
+The hybrid workflow is now complete: measure valid constraints,
+
+00:03:16.605 --> 00:03:20.164
+reduce them over GF two, and validate the recovered vector.
+
+00:03:20.164 --> 00:03:23.723
+Lesson Eleven keeps that acceptance test fixed while changing the
+
+00:03:23.723 --> 00:03:25.146
+circuit through backend compilation.
+
+00:03:25.526 --> 00:03:29.108
+Next we examine compilation. The circuit's representation changes
+
+00:03:29.108 --> 00:03:33.088
+from Hadamard, controlled X, and measurement into the backend's
+
+00:03:33.088 --> 00:03:37.068
+accepted gate set, while the measured invariant and recovered secret
+
+00:03:37.068 --> 00:03:38.262
+must remain unchanged.
+
+00:03:38.642 --> 00:03:42.766
+That completes Lesson 10. GF(2) post-processing recovered the hidden
+
+00:03:42.766 --> 00:03:44.640
+string 101 from measured equations.
+
+00:03:44.640 --> 00:03:46.889
+Code and matrices are linked below.
+
+00:03:46.889 --> 00:03:51.012
+Follow Renaissance Field Lite and Codex Sixty-Seven for the complete
+
+00:03:51.012 --> 00:03:52.887
+twelve-lesson Quantum Foundations series.

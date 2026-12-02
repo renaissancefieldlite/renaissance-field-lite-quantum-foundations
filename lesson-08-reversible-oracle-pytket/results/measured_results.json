@@ -1,0 +1,53 @@
+{
+  "lesson": 8,
+  "measured": {
+    "oracle_rows": [
+      "010",
+      "101",
+      "111"
+    ],
+    "passes": 8,
+    "total": 8
+  },
+  "chart": {
+    "type": "bars",
+    "title": "Every basis-state oracle check passes",
+    "labels": [
+      "000",
+      "001",
+      "010",
+      "011",
+      "100",
+      "101",
+      "110",
+      "111"
+    ],
+    "values": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "colors": [
+      "#35D0BA",
+      "#5B8DEF",
+      "#9A7BFF",
+      "#E6B84C",
+      "#35D0BA",
+      "#5B8DEF",
+      "#9A7BFF",
+      "#E6B84C"
+    ],
+    "xlabel": "Input x",
+    "ylabel": "Pass = 1",
+    "ylim": [
+      0,
+      1.25
+    ],
+    "label_pad": 0.03
+  }
+}

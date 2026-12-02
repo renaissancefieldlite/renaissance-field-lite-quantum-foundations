@@ -1,0 +1,56 @@
+{
+  "lesson": 10,
+  "measured": {
+    "equations": [
+      "010",
+      "101",
+      "111"
+    ],
+    "rref": [
+      "101",
+      "010"
+    ],
+    "pivots": [
+      0,
+      1
+    ],
+    "rank": 2,
+    "basis": [
+      "101"
+    ],
+    "secret": "101"
+  },
+  "chart": {
+    "type": "heatmap",
+    "title": "Measured GF(2) equation matrix",
+    "matrix": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "xlabels": [
+      "bit 0",
+      "bit 1",
+      "bit 2"
+    ],
+    "ylabels": [
+      "010",
+      "101",
+      "111"
+    ],
+    "xlabel": "Secret coordinate",
+    "ylabel": "Measured equation"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "lesson": 11,
+  "measured": {
+    "original": {
+      "gates": 15,
+      "depth": 7,
+      "ops": [
+        "CX",
+        "H",
+        "Measure"
+      ]
+    },
+    "compiled": {
+      "gates": 15,
+      "depth": 7,
+      "ops": [
+        "CX",
+        "Measure",
+        "TK1"
+      ]
+    },
+    "counts": {
+      "000": 1051,
+      "010": 1056,
+      "101": 1020,
+      "111": 969
+    },
+    "secret": "101"
+  },
+  "chart": {
+    "type": "metrics",
+    "title": "Structural metrics before and after compilation",
+    "labels": [
+      "Gates",
+      "Depth"
+    ],
+    "first": {
+      "name": "Original",
+      "values": [
+        15,
+        7
+      ],
+      "color": "#35D0BA"
+    },
+    "second": {
+      "name": "Compiled",
+      "values": [
+        15,
+        7
+      ],
+      "color": "#9A7BFF"
+    },
+    "xlabel": "Circuit metric",
+    "ylabel": "Count",
+    "ylim": [
+      0,
+      17
+    ]
+  }
+}

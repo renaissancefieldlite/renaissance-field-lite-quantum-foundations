@@ -1,0 +1,59 @@
+{
+  "lesson": 6,
+  "measured": {
+    "qiskit_h": {
+      "0": 507,
+      "1": 493
+    },
+    "cudaq_h": {
+      "0": 525,
+      "1": 475
+    },
+    "qiskit_bell": {
+      "00": 507,
+      "11": 493
+    },
+    "cudaq_bell": {
+      "00": 511,
+      "11": 489
+    }
+  },
+  "chart": {
+    "type": "grouped_counts",
+    "title": "Same measured patterns across two SDKs",
+    "labels": [
+      "Hadamard 0",
+      "Hadamard 1",
+      "Bell 00",
+      "Bell 11"
+    ],
+    "series": [
+      {
+        "name": "Qiskit",
+        "values": [
+          507,
+          493,
+          507,
+          493
+        ],
+        "color": "#35D0BA"
+      },
+      {
+        "name": "CUDA-Q",
+        "values": [
+          525,
+          475,
+          511,
+          489
+        ],
+        "color": "#9A7BFF"
+      }
+    ],
+    "xlabel": "Experiment and outcome",
+    "ylabel": "Counts out of 1,000",
+    "ylim": [
+      0,
+      580
+    ]
+  }
+}

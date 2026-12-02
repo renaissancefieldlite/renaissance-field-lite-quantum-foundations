@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.517
+Welcome to Lesson 12 of Renaissance Field Lite's Introduction to
+
+00:00:04.517 --> 00:00:08.623
+Quantum Computing. Convert the complete Simon circuit from pytket to
+
+00:00:08.623 --> 00:00:11.497
+Qiskit and back, then validate measured behavior.
+
+00:00:11.497 --> 00:00:15.603
+Dimensions and depth survive, seeded counts match exactly, and both
+
+00:00:15.603 --> 00:00:17.246
+forms recover secret 101.
+
+00:00:17.626 --> 00:00:20.125
+Validated a backend-specific compiled representation.
+
+00:00:20.125 --> 00:00:23.875
+Change SDK representation and rerun the complete acceptance test.
+
+00:00:23.875 --> 00:00:29.290
+The series changes one layer at a time so the evidence remains easy
+
+00:00:29.290 --> 00:00:30.123
+to inspect.
+
+00:00:30.503 --> 00:00:32.914
+Our objective has three parts.
+
+00:00:32.914 --> 00:00:35.806
+Translate pytket into Qiskit and back.
+
+00:00:35.806 --> 00:00:39.180
+Compare qubits, bits, gates, depth, and measurements.
+
+00:00:39.180 --> 00:00:42.073
+Compare counts, equations, and recovered secrets.
+
+00:00:42.453 --> 00:00:45.759
+The core relation is pytket -> Qiskit -> pytket.
+
+00:00:45.759 --> 00:00:50.009
+Serialization success is only the transport gate; behavior must
+
+00:00:50.009 --> 00:00:51.426
+still be measured.
+
+00:00:51.806 --> 00:00:53.744
+Interoperability has three layers.
+
+00:00:53.744 --> 00:00:58.590
+The algorithm defines the intended relation, each SDK defines a
+
+00:00:58.590 --> 00:01:02.466
+representation, and the acceptance test decides whether meaning
+
+00:01:02.466 --> 00:01:06.342
+survived transport. Successful conversion alone is not enough.
+
+00:01:06.722 --> 00:01:11.264
+The lesson builds the original pytket circuit, converts it into a
+
+00:01:11.264 --> 00:01:14.980
+Qiskit QuantumCircuit, and converts that object back into pytket.
+
+00:01:14.980 --> 00:01:18.696
+Every later test uses the resulting round-tripped circuit.
+
+00:01:19.076 --> 00:01:22.690
+The original and round-tripped circuits are executed independently.
+
+00:01:22.690 --> 00:01:27.509
+Each count dictionary is converted into GF two rows, each secret is
+
+00:01:27.509 --> 00:01:30.722
+recovered, and invalid round-trip equations are collected.
+
+00:01:31.102 --> 00:01:35.708
+The output records qubit and classical-bit counts, gate count, and
+
+00:01:35.708 --> 00:01:37.382
+depth for all representations.
+
+00:01:37.382 --> 00:01:41.569
+It then prints both count dictionaries and both recovered secrets
+
+00:01:41.569 --> 00:01:44.082
+before evaluating the complete interoperability condition.
+
+00:01:44.462 --> 00:01:48.141
+Before execution, the conversion should preserve the register sizes,
+
+00:01:48.141 --> 00:01:49.777
+measurements, and circuit depth.
+
+00:01:49.777 --> 00:01:54.274
+Because both forms return to the same seeded pytket execution path,
+
+00:01:54.274 --> 00:01:57.954
+this frozen test expects exact count equality and identical
+
+00:01:57.954 --> 00:01:58.362
+recovery.
+
+00:01:58.742 --> 00:02:01.396
+Now we execute the locked lesson source locally.
+
+00:02:01.396 --> 00:02:04.713
+The captured terminal output is preserved as evidence and becomes
+
+00:02:04.713 --> 00:02:08.030
+the measured input to every chart and public explanation that
+
+00:02:08.030 --> 00:02:08.361
+follows.
+
+00:02:08.741 --> 00:02:12.735
+The round trip preserves six qubits, three classical bits, fifteen
+
+00:02:12.735 --> 00:02:17.128
+gates, and depth seven. Both seeded executions return the exact same
+
+00:02:17.128 --> 00:02:21.122
+four counts, and both recovery paths return one-zero-one.
+
+00:02:21.122 --> 00:02:22.720
+The interoperability status passes.
+
+00:02:23.100 --> 00:02:26.861
+The paired bars overlap exactly for all four measured equations.
+
+00:02:26.861 --> 00:02:31.751
+In this frozen seeded local path, the round trip did not change any
+
+00:02:31.751 --> 00:02:35.136
+count. The stronger reusable claim is semantic agreement, while
+
+00:02:35.136 --> 00:02:38.521
+exact count equality depends on the controlled execution path.
+
+00:02:38.901 --> 00:02:41.151
+This closes the representation loop.
+
+00:02:41.151 --> 00:02:44.752
+Transport succeeds, structural fields remain inspectable, and the
+
+00:02:44.752 --> 00:02:48.803
+algorithm still produces valid equations and the same recovered
+
+00:02:48.803 --> 00:02:52.404
+secret. Together those layers provide stronger evidence than
+
+00:02:52.404 --> 00:02:53.754
+conversion without execution.
+
+00:02:54.134 --> 00:02:58.194
+Exact count equality is appropriate for this controlled round trip,
+
+00:02:58.194 --> 00:03:01.442
+but it is not a universal interoperability requirement.
+
+00:03:01.442 --> 00:03:04.690
+Across different simulators or hardware, distributions may be
+
+00:03:04.690 --> 00:03:07.531
+statistically equivalent without matching sample by sample.
+
+00:03:07.531 --> 00:03:11.185
+The core invariant is valid equations and recovered secret.
+
+00:03:11.565 --> 00:03:13.723
+Every final acceptance check passes.
+
+00:03:13.723 --> 00:03:17.606
+Structure and measurement survive conversion, the seeded counts are
+
+00:03:17.606 --> 00:03:21.058
+identical, invalid equations remain absent, and both representations
+
+00:03:21.058 --> 00:03:22.784
+recover one-zero-one.
+
+00:03:23.164 --> 00:03:27.706
+The twelve-lesson workflow is now complete: predict, build,
+
+00:03:27.706 --> 00:03:31.239
+transform, measure, compare, and state the boundary.
+
+00:03:31.239 --> 00:03:35.782
+It works from one qubit through probability, entanglement, sampling,
+
+00:03:35.782 --> 00:03:39.819
+frameworks, a full public algorithm, compilation, and SDK
+
+00:03:39.819 --> 00:03:40.324
+interoperability.
+
+00:03:40.704 --> 00:03:43.196
+The next step belongs to the learner.
+
+00:03:43.196 --> 00:03:46.399
+Clone the repository, reproduce each measured output, change one
+
+00:03:46.399 --> 00:03:49.959
+variable at a time, and keep the acceptance test visible.
+
+00:03:49.959 --> 00:03:53.162
+That is how a demonstration becomes an engineering workflow.
+
+00:03:53.542 --> 00:03:57.889
+That completes Lesson 12. Quantum Foundations is complete: twelve
+
+00:03:57.889 --> 00:04:02.236
+lessons, real local code, preserved outputs, and one compounding
+
+00:04:02.236 --> 00:04:06.100
+validation method. Follow Renaissance Field Lite and Codex
+
+00:04:06.100 --> 00:04:10.446
+Sixty-Seven for the complete twelve-lesson Quantum Foundations
+
+00:04:10.446 --> 00:04:10.929
+series.

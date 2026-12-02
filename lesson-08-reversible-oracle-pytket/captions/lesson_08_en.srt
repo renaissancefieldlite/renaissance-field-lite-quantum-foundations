@@ -1,0 +1,287 @@
+1
+00:00:00,000 --> 00:00:03,932
+Welcome to Lesson 8 of Renaissance Field Lite's Introduction to
+
+2
+00:00:03,932 --> 00:00:07,149
+Quantum Computing. Translate the verified Simon truth table into
+
+3
+00:00:07,149 --> 00:00:09,294
+controlled-X operations on six qubits.
+
+4
+00:00:09,294 --> 00:00:13,583
+We test every basis input with local Aer and verify an exact
+
+5
+00:00:13,583 --> 00:00:15,370
+eight-out-of-eight match.
+
+6
+00:00:15,750 --> 00:00:18,400
+Verified the public two-to-one mapping classically.
+
+7
+00:00:18,400 --> 00:00:21,711
+Implement the same mapping as a reversible six-qubit circuit.
+
+8
+00:00:21,711 --> 00:00:26,017
+The series changes one layer at a time so the evidence remains easy
+
+9
+00:00:26,017 --> 00:00:26,679
+to inspect.
+
+10
+00:00:27,059 --> 00:00:29,077
+Our objective has three parts.
+
+11
+00:00:29,077 --> 00:00:31,903
+Use three input and three output qubits.
+
+12
+00:00:31,903 --> 00:00:35,132
+Map binary matrix entries to controlled-X gates.
+
+13
+00:00:35,132 --> 00:00:38,764
+Compare all eight circuit outputs with the truth table.
+
+14
+00:00:39,144 --> 00:00:49,109
+The core relation is |x>|y> -> |x>|y XOR f(x)>.
+
+15
+00:00:49,109 --> 00:00:59,979
+With y = 000, the output register becomes the verified value f(x).
+
+16
+00:01:00,359 --> 00:01:02,941
+A reversible oracle cannot erase its input.
+
+17
+00:01:02,941 --> 00:01:07,367
+The first register keeps x, while the second register updates by XOR
+
+18
+00:01:07,367 --> 00:01:12,161
+with f of x. Starting the output register at zero lets us measure
+
+19
+00:01:12,161 --> 00:01:14,374
+the public truth-table value directly.
+
+20
+00:01:14,754 --> 00:01:18,484
+The apply-oracle function scans the three binary output rows.
+
+21
+00:01:18,484 --> 00:01:22,960
+Every enabled entry becomes a controlled-X from one input qubit to
+
+22
+00:01:22,960 --> 00:01:27,063
+one output qubit. The basis-circuit builder prepares x, applies the
+
+23
+00:01:27,063 --> 00:01:29,674
+oracle, and measures only the output register.
+
+24
+00:01:30,054 --> 00:01:34,250
+The lesson creates a local Aer backend and loops over all eight
+
+25
+00:01:34,250 --> 00:01:38,096
+three-bit inputs. Each circuit is compiled, executed for one shot,
+
+26
+00:01:38,096 --> 00:01:41,942
+simplified into a bit string, and compared with the classical oracle
+
+27
+00:01:41,942 --> 00:01:42,292
+result.
+
+28
+00:01:42,672 --> 00:01:47,000
+Each row prints the input, expected output, circuit output, and pass
+
+29
+00:01:47,000 --> 00:01:50,542
+or fail label. The final count must equal eight.
+
+30
+00:01:50,542 --> 00:01:54,083
+Any disagreement stops the lesson immediately instead of being
+
+31
+00:01:54,083 --> 00:01:56,050
+hidden inside an aggregate score.
+
+32
+00:01:56,430 --> 00:02:00,016
+Before execution, every prepared basis state should produce a
+
+33
+00:02:00,016 --> 00:02:03,601
+deterministic output because this oracle is composed of reversible
+
+34
+00:02:03,601 --> 00:02:07,584
+classical gates. We require exact agreement for all eight inputs.
+
+35
+00:02:07,584 --> 00:02:10,771
+Seven out of eight would not be sufficient.
+
+36
+00:02:11,151 --> 00:02:13,828
+Now we execute the locked lesson source locally.
+
+37
+00:02:13,828 --> 00:02:17,174
+The captured terminal output is preserved as evidence and becomes
+
+38
+00:02:17,174 --> 00:02:20,520
+the measured input to every chart and public explanation that
+
+39
+00:02:20,520 --> 00:02:20,855
+follows.
+
+40
+00:02:21,235 --> 00:02:24,078
+The circuit passes all eight basis-state checks.
+
+41
+00:02:24,078 --> 00:02:27,633
+For every input, the measured output exactly matches the public
+
+42
+00:02:27,633 --> 00:02:31,899
+oracle function. The final status reports eight out of eight and a
+
+43
+00:02:31,899 --> 00:02:32,965
+passing oracle result.
+
+44
+00:02:33,345 --> 00:02:36,654
+The chart assigns one bar to every possible input.
+
+45
+00:02:36,654 --> 00:02:39,964
+Every bar reaches one, meaning every individual basis-state
+
+46
+00:02:39,964 --> 00:02:43,641
+comparison passed. This is stronger than sampling a few examples
+
+47
+00:02:43,641 --> 00:02:46,950
+because the three-bit input space is fully enumerated.
+
+48
+00:02:47,330 --> 00:02:49,538
+The important result is semantic preservation.
+
+49
+00:02:49,538 --> 00:02:53,586
+The gate network now implements the same map as the classical
+
+50
+00:02:53,586 --> 00:02:58,002
+function, and it can later act on a superposition of all inputs.
+
+51
+00:02:58,002 --> 00:03:01,315
+The independent truth table prevents circuit syntax from becoming
+
+52
+00:03:01,315 --> 00:03:02,419
+its own proof.
+
+53
+00:03:02,799 --> 00:03:06,366
+This establishes exact local simulator behavior on the complete
+
+54
+00:03:06,366 --> 00:03:10,330
+public basis. It does not yet demonstrate the Simon measurement
+
+55
+00:03:10,330 --> 00:03:13,897
+process, hardware execution, or discovery of an unknown secret.
+
+56
+00:03:13,897 --> 00:03:15,482
+Those are separate gates.
+
+57
+00:03:15,862 --> 00:03:18,466
+The reversible oracle acceptance check passes completely.
+
+58
+00:03:18,466 --> 00:03:22,559
+Its gates come from the declared binary matrix, every basis input
+
+59
+00:03:22,559 --> 00:03:26,279
+matches, and the execution would have stopped on the first
+
+60
+00:03:26,279 --> 00:03:27,023
+incomplete result.
+
+61
+00:03:27,403 --> 00:03:30,943
+The build pattern is reusable: verify a classical contract,
+
+62
+00:03:30,943 --> 00:03:34,483
+translate it into reversible gates, and exhaustively test small
+
+63
+00:03:34,483 --> 00:03:39,204
+basis spaces. Only then should we place the oracle inside a larger
+
+64
+00:03:39,204 --> 00:03:39,990
+quantum algorithm.
+
+65
+00:03:40,370 --> 00:03:44,274
+Next we surround this verified oracle with Hadamard layers, execute
+
+66
+00:03:44,274 --> 00:03:48,177
+four thousand ninety-six shots, and test the orthogonality equation
+
+67
+00:03:48,177 --> 00:03:50,909
+that carries information about the hidden string.
+
+68
+00:03:51,289 --> 00:03:55,150
+That completes Lesson 8. The reversible circuit now matches the
+
+69
+00:03:55,150 --> 00:03:57,466
+public truth table for every input.
+
+70
+00:03:57,466 --> 00:04:00,168
+The runnable pytket code is linked below.
+
+71
+00:04:00,168 --> 00:04:04,414
+Follow Renaissance Field Lite and Codex Sixty-Seven for the complete
+
+72
+00:04:04,414 --> 00:04:06,344
+twelve-lesson Quantum Foundations series.

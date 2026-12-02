@@ -1,0 +1,18 @@
+Lesson 08 — Reversible Simon oracle in pytket
+Linear oracle rows:
+  010
+  101
+  111
+
+x   | expected f(x) | circuit f(x) | check
+000 | 000           | 000          | PASS
+001 | 011           | 011          | PASS
+010 | 101           | 101          | PASS
+011 | 110           | 110          | PASS
+100 | 011           | 011          | PASS
+101 | 000           | 000          | PASS
+110 | 110           | 110          | PASS
+111 | 101           | 101          | PASS
+
+Basis-state checks: 8/8
+ORACLE STATUS: PASS

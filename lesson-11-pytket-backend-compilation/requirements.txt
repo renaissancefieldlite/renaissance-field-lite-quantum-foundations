@@ -1,0 +1,5 @@
+pytket==2.18.5
+pytket-qiskit==0.79.0
+qiskit==2.6.1
+qiskit-aer==0.18.2
+matplotlib>=3.10
